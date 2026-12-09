@@ -7,5 +7,15 @@ resource "azurerm_proximity_placement_group" "proximity_placement_groups" {
   allowed_vm_sizes    = each.value.allowed_vm_sizes
   tags                = each.value.tags
   zone                = each.value.zone
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      read   = timeouts.value.read
+      update = timeouts.value.update
+    }
+  }
 }
 
